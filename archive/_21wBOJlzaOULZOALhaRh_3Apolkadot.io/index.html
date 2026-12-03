@@ -20,7 +20,7 @@ em{font-style:italic}
 }
 </style>
 <h1>#jam:polkadot.io</h1>
-<p><small>last updated 2026-12-01 20:53 UTC</small></p>
+<p><small>last updated 2026-12-03 02:02 UTC</small></p>
 <p><a href='room_log.txt'>⇩ plaintext</a> · <a href='../../'>⇦ all rooms</a></p>
 <hr>
 <div class='msg'><time>2024-04-20 02:08</time>&ensp;<span class='u' style='color:#d0709e'>johnjiao123</span>: </div>
@@ -14479,3 +14479,15 @@ Anyway, just my three cents.
 <div class='msg reply'><time>2026-11-28 19:24</time>&ensp;<span class='u' style='color:#c9419d'>davxy</span>: JAM Lean has been added to the STF fuzzer target list starting with GP 0.8.1. I&#x27;m eager to try it out!
 The tracking issue is the one linked by ascriv
 </div>
+<div class='msg'><time>2026-12-02 13:40</time>&ensp;<span class='u' style='color:#4036ac'>ascriv</span>: <a href="https://github.com/ascrivener/jam-rs-verified" target="_blank" rel="noopener">https://github.com/ascrivener/jam-rs-verified</a>
+
+a proof of concept of what we can do with a lean spec: full block import (GP v0.8.1), including the crypto implementations, pvm, etc, in rust, proven equivalent to the lean spec (jam-lean). only lean&#x27;s three standard axioms; you can re-check it yourself in ~15 min: <a href="https://github.com/ascrivener/jam-rs-verified/blob/main/VERIFY.md" target="_blank" rel="noopener">https://github.com/ascrivener/jam-rs-verified/blob/main/VERIFY.md</a>
+
+some caveats:
+
+* proven from source using Aeneas, not from binary (but binary proofs seem feasible in the near future)
+* holds for any starting state satisfying a stated invariant (not yet proved for a real genesis), under per-block bounds that hold unless the privileged manager sets absurd always-accumulate gas
+* not optimised. for example, each accumulation round is done in series.
+* trusts rustc, llvm, aeneas/charon, the lean kernel, and that jam-lean is a correct model
+
+it also passes all 1000 v0.8.1 trace blocks and is a conformance fuzzer target <span class="edited">(edited)</span></div>
