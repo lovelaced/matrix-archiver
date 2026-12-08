@@ -1,5 +1,5 @@
 # room: #jam:polkadot.io
-# exported: 2026-12-07 13:07 UTC
+# exported: 2026-12-08 14:14 UTC
 2024-04-20 02:08 johnjiao123: 
 2024-04-20 02:09 johnjiao123: 
 2024-05-30 21:48 nradko: Hey everyone,
@@ -14661,3 +14661,11 @@ it will take many years for the industry to migrate such fundamental infra so ge
 - catching up on a new version: https://gpdiff.dev/?left=v0.8.0&right=v0.8.1
 
 Changes are highlighted on both sides and the two PDFs scroll together. If it marks something wrong or misses a change, send me the link.
+  ↳ 2026-12-07 14:46 jaymansfield: Nice! Was previously using diffchecker.com to do the same thing but the results from this tool are much cleaner, no glyph noise. Time to cancel my diffchecker subscription 😀
+  ↳ 2026-12-07 14:46 luke_jamixir: Great!!
+  ↳ 2026-12-07 22:20 danicuki: tip Luke_Jamixir instead 😃
+2026-12-08 01:36 abutlabs: Is there another chat room for discussing polkadot app applications? Obviously this is not the place, but X, reddit ect are all so crowded with hype toen posts.
+
+ I'd love the peer + parity back and forth on building apps as possible pre JAM but didn't find a discord for it 
+2026-12-08 01:47 abutlabs: 
+2026-12-08 06:12 bill: https://matrix.to/#/#substratedevs:matrix.org ?
