@@ -20,7 +20,7 @@ em{font-style:italic}
 }
 </style>
 <h1>#jam:polkadot.io</h1>
-<p><small>last updated 2026-12-17 09:40 UTC</small></p>
+<p><small>last updated 2026-12-18 09:27 UTC</small></p>
 <p><a href='room_log.txt'>⇩ plaintext</a> · <a href='../../'>⇦ all rooms</a></p>
 <hr>
 <div class='msg'><time>2024-04-20 02:08</time>&ensp;<span class='u' style='color:#d0709e'>johnjiao123</span>: </div>
@@ -14554,3 +14554,25 @@ Changes are highlighted on both sides and the two PDFs scroll together. If it ma
  I&#x27;d love the peer + parity back and forth on building apps as possible pre JAM but didn&#x27;t find a discord for it </div>
 <div class='msg'><time>2026-12-08 01:47</time>&ensp;<span class='u' style='color:#b85ace'>abutlabs</span>: </div>
 <div class='msg'><time>2026-12-08 06:12</time>&ensp;<span class='u' style='color:#d09079'>bill</span>: <a href="https://matrix.to/#/#substratedevs:matrix.org" target="_blank" rel="noopener">https://matrix.to/#/#substratedevs:matrix.org</a> ?</div>
+<div class='msg'><time>2026-12-17 19:34</time>&ensp;<span class='u' style='color:#4977cf'>danicuki</span>: Hi all. <a href="https://matrix.to/#/@luke_jamixir:matrix.org" target="_blank" rel="noopener">Luke_Jamixir</a> proposed a nice interface for sharing PVM binaries between teams. We are already using this interface in a new dev kit we are working on. 
+
+Please take a look, comment and, if possible, implement it on your PVMs. 
+
+<a href="https://github.com/polkadot-fellows/JIPs/pull/31" target="_blank" rel="noopener">https://github.com/polkadot-fellows/JIPs/pull/31</a></div>
+<div class='msg'><time>2026-12-17 19:39</time>&ensp;<span class='u' style='color:#4977cf'>danicuki</span>: Here is our jam-ports project that uses JIP-9, with lots of examples to play with:
+
+<a href="https://github.com/jamixir/jam-ports" target="_blank" rel="noopener">https://github.com/jamixir/jam-ports</a></div>
+<div class='msg'><time>2026-12-17 19:40</time>&ensp;<span class='u' style='color:#cd6fc8'>bkchr</span>: &gt; &lt;@danicuki:matrix.org&gt; Hi all. <a href="https://matrix.to/#/@luke_jamixir:matrix.org" target="_blank" rel="noopener">Luke_Jamixir</a> proposed a nice interface for sharing PVM binaries between teams. We are already using this interface in a new dev kit we are working on. 
+&gt; 
+&gt; Please take a look, comment and, if possible, implement it on your PVMs. 
+&gt; 
+&gt; <a href="https://github.com/polkadot-fellows/JIPs/pull/31" target="_blank" rel="noopener">https://github.com/polkadot-fellows/JIPs/pull/31</a>
+
+Why not just use the standard host functions provided by JAM itself? </div>
+<div class='msg'><time>2026-12-17 20:32</time>&ensp;<span class='u' style='color:#4977cf'>danicuki</span>: do you mean the inner-PVM host calls? (machine/peek/poke/pages/invoke/expunge): JIP-9 deliberately mirrors them almost 1:1 (pvm_new, pvm_read, pvm_write, pvm_set_access/pvm_zero, pvm_run, pvm_free). But those only exist for a service running in refine on a node. A test runner, fuzzer or debugger on a dev machine is native code, not a PVM guest, so it can&#x27;t call them. JIP-9 is essentially that same API exposed in C to native tooling.</div>
+<div class='msg'><time>2026-12-17 20:36</time>&ensp;<span class='u' style='color:#cd6fc8'>bkchr</span>: Yes, I meant the inner PVM host calls. If you just reuse the same names, you could write compatible code that runs as a test runner on inside a PVM instance :D Maybe overkill, but I still think naming should be mirrored? </div>
+<div class='msg'><time>2026-12-17 21:03</time>&ensp;<span class='u' style='color:#4977cf'>danicuki</span>: Fair point. Where the semantics match 1:1 (machine, peek, poke, expunge, and compile), mirroring the GP names makes sense.
+
+There are some finer-grained calls are there on purpose, though. A node or tool also drives the top-level machine, and no host call covers that: creating it from a standard program, checking that memory is writable before any side effect, reading registers and the pc for host calls and debugging. Our node builds invoke and pages out of these primitives. So I&#x27;d see the exact GP host-call semantics as an optional layer on top, which would still give you the &quot;same runner code inside and outside a PVM&quot; property.
+
+Can we continue the discussion on the PR so the reasoning is in one place <a href="https://github.com/polkadot-fellows/JIPs/pull/31" target="_blank" rel="noopener">https://github.com/polkadot-fellows/JIPs/pull/31</a></div>
